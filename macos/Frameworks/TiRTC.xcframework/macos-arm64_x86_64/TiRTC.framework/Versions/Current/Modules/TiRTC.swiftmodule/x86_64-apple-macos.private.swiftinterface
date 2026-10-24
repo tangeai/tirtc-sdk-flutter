@@ -1,0 +1,1120 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.10 (swiftlang-5.10.0.13 clang-1500.3.9.4)
+// swift-module-flags: -target x86_64-apple-macos11.5 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -package-name darwin -module-name TiRTC
+import AVFoundation
+import AppKit
+import CoreGraphics
+import Foundation
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiCloudStorageErrorCode : ObjectiveC.NSObject {
+  @objc public static let ok: Swift.Int32
+  @objc public static let invalidArgument: Swift.Int32
+  @objc public static let notInitialized: Swift.Int32
+  @objc public static let tokenExpired: Swift.Int32
+  @objc public static let alreadyInitialized: Swift.Int32
+  @objc public static let permissionDenied: Swift.Int32
+  @objc public static let inUse: Swift.Int32
+  @objc public static let notStarted: Swift.Int32
+  @objc public static let notBound: Swift.Int32
+  @objc public static let notConfigured: Swift.Int32
+  @objc public static let resourceExhausted: Swift.Int32
+  @objc public static let fileWriteFailed: Swift.Int32
+  @objc public static let unsupportedFormat: Swift.Int32
+  @objc public static let ioFailed: Swift.Int32
+  @objc public static let cancelled: Swift.Int32
+  @objc public static let rangeTooLarge: Swift.Int32
+  @objc public static let noFrame: Swift.Int32
+  @objc public static let noRecordableMedia: Swift.Int32
+  @objc public static let recordingOverrun: Swift.Int32
+  @objc public static let recordingUnreadable: Swift.Int32
+  @objc public static let cloudStorageUnavailable: Swift.Int32
+  @objc public static let stopped: Swift.Int32
+  @objc public static let recordingNotFound: Swift.Int32
+  @objc public static let recordingDownloadFailed: Swift.Int32
+  @objc public static let networkUnavailable: Swift.Int32
+  @objc public static let endpointDnsResolutionFailed: Swift.Int32
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @objcMembers final public class TiCloudStorageRecordingRange : ObjectiveC.NSObject {
+  @objc final public let startTimeMs: Swift.Int64
+  @objc final public let endTimeMs: Swift.Int64
+  @objc public init(startTimeMs: Swift.Int64, endTimeMs: Swift.Int64)
+  @objc deinit
+}
+@objc public enum TiCloudStorageRecordingTrackKind : Swift.Int {
+  case video = 1
+  case audio = 2
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers final public class TiCloudStorageRecordingTrack : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let kind: TiRTC.TiCloudStorageRecordingTrackKind
+  @objc final public let channelId: Swift.UInt8
+  @objc public init(kind: TiRTC.TiCloudStorageRecordingTrackKind, channelId: Swift.UInt8)
+  @objc deinit
+}
+@objc public enum TiCloudStorageRecordingGapReason : Swift.Int {
+  case unknown = 0
+  case notFound = 1
+  case downloadFailed = 2
+  case integrityFailed = 3
+  case mediaUnreadable = 4
+  case noKeyFrame = 5
+  case noRecording = 6
+  case decryptionFailed = 7
+  case unsupportedMedia = 8
+  case trackUnavailable = 9
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers final public class TiCloudStorageRecordingGap : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let range: TiRTC.TiCloudStorageRecordingRange
+  @objc final public let tracks: [TiRTC.TiCloudStorageRecordingTrack]
+  final public let reasons: [TiRTC.TiCloudStorageRecordingGapReason]
+  @objc(reasons) final public var reasonValues: [Foundation.NSNumber] {
+    @objc get
+  }
+  public init(range: TiRTC.TiCloudStorageRecordingRange, tracks: [TiRTC.TiCloudStorageRecordingTrack], reasons: [TiRTC.TiCloudStorageRecordingGapReason])
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageRecordingRangesResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let recordings: [TiRTC.TiCloudStorageRecordingRange]
+  @objc deinit
+}
+@objc @objcMembers final public class TiCloudStorageRecordingDay : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let date: Swift.String
+  @objc final public let hasRecording: Swift.Bool
+  @objc public init(date: Swift.String, hasRecording: Swift.Bool)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageRecordingDaysResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let days: [TiRTC.TiCloudStorageRecordingDay]
+  @objc deinit
+}
+@objc public enum TiCloudStorageCallbackThread : Swift.Int {
+  case main = 0
+  case background = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiCloudStorageReplaySpeed : Swift.Int {
+  case x0_125 = 6
+  case x0_25 = 5
+  case x0_5 = 4
+  case x1 = 0
+  case x2 = 1
+  case x4 = 2
+  case x8 = 3
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers final public class TiCloudStorage : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc public init(token: Swift.String)
+  @objc public static func initialize(appId: Swift.String) -> Swift.Int32
+  @objc public static func initialize(appId: Swift.String, endpoint: Swift.String, consoleLogEnabled: Swift.Bool) -> Swift.Int32
+  @objc public static func shutdown() -> Swift.Int32
+  @objc public static func errorToString(_ code: Swift.Int32) -> Swift.String
+  @objc final public func updateToken(_ token: Swift.String) -> Swift.Int32
+  #if compiler(>=5.3) && $AsyncAwait
+  @_Concurrency.MainActor @nonobjc final public func listRecordings(startTimeMs: Swift.Int64, endTimeMs: Swift.Int64) async -> TiRTC.TiCloudStorageRecordingRangesResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(listRecordingsWithStartTimeMs:endTimeMs:completion:) @_Concurrency.MainActor final public func listRecordingsForObjectiveC(startTimeMs: Swift.Int64, endTimeMs: Swift.Int64, completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiCloudStorageRecordingRangesResult) -> Swift.Void)
+  #endif
+  #if compiler(>=5.3) && $AsyncAwait
+  @_Concurrency.MainActor @nonobjc final public func listRecordingDays(startDate: Swift.String, endDate: Swift.String, timeZoneId: Swift.String = "Asia/Shanghai") async -> TiRTC.TiCloudStorageRecordingDaysResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(listRecordingDaysWithStartDate:endDate:completion:) @_Concurrency.MainActor final public func listRecordingDaysForObjectiveC(startDate: Swift.String, endDate: Swift.String, completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiCloudStorageRecordingDaysResult) -> Swift.Void)
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(listRecordingDaysWithStartDate:endDate:timeZoneId:completion:) @_Concurrency.MainActor final public func listRecordingDaysForObjectiveC(startDate: Swift.String, endDate: Swift.String, timeZoneId: Swift.String, completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiCloudStorageRecordingDaysResult) -> Swift.Void)
+  #endif
+  @objc final public func createReplay() -> TiRTC.TiCloudStorageReplay
+  @objc final public func createReplay(callbackThread: TiRTC.TiCloudStorageCallbackThread) -> TiRTC.TiCloudStorageReplay
+  @objc final public func exportRecording(_ request: TiRTC.TiCloudStorageExportRequest, progress: ((Swift.Double) -> Swift.Void)?, completion: @escaping (TiRTC.TiCloudStorageRecordingResult) -> Swift.Void) -> TiRTC.TiCloudStorageExportTaskStartResult
+  @objc final public func exportRecording(_ request: TiRTC.TiCloudStorageExportRequest, progress: ((Swift.Double) -> Swift.Void)?, progressDetail: ((TiRTC.TiCloudStorageExportProgress) -> Swift.Void)?, onRecordingGap: ((TiRTC.TiCloudStorageRecordingGap) -> Swift.Void)?, completion: @escaping (TiRTC.TiCloudStorageExportResult) -> Swift.Void) -> TiRTC.TiCloudStorageExportTaskStartResult
+  @objc final public func exportRecording(_ request: TiRTC.TiCloudStorageExportRequest, progress: ((Swift.Double) -> Swift.Void)?, progressDetail: ((TiRTC.TiCloudStorageExportProgress) -> Swift.Void)?, onRecordingGap: ((TiRTC.TiCloudStorageRecordingGap) -> Swift.Void)?, callbackThread: TiRTC.TiCloudStorageCallbackThread, completion: @escaping (TiRTC.TiCloudStorageExportResult) -> Swift.Void) -> TiRTC.TiCloudStorageExportTaskStartResult
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageReplay : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public var onTimeChanged: ((Swift.Int64) -> Swift.Void)? {
+    @objc get
+    @objc set
+  }
+  @objc final public var onError: ((Swift.Int32) -> Swift.Void)? {
+    @objc get
+    @objc set
+  }
+  @objc final public var onCompleted: (() -> Swift.Void)? {
+    @objc get
+    @objc set
+  }
+  @objc final public var onRecordingGap: ((TiRTC.TiCloudStorageRecordingGap) -> Swift.Void)? {
+    @objc get
+    @objc set
+  }
+  @objc final public var speed: TiRTC.TiCloudStorageReplaySpeed {
+    @objc get
+  }
+  @objc final public var currentTimeMs: Foundation.NSNumber? {
+    @objc get
+  }
+  @objc final public func play(startTimeMs: Swift.Int64, endTimeMs: Swift.Int64, initialTimeMs: Foundation.NSNumber? = nil) -> Swift.Int32
+  @objc final public func pause() -> Swift.Int32
+  @objc final public func resume() -> Swift.Int32
+  @objc final public func seek(toTimeMs timeMs: Swift.Int64) -> Swift.Int32
+  @objc final public func setSpeed(_ speed: TiRTC.TiCloudStorageReplaySpeed) -> Swift.Int32
+  @objc final public func startRecording(videoChannelId: Swift.Int, audioChannelId: Foundation.NSNumber? = nil) -> TiRTC.TiCloudStorageRecordingTaskStartResult
+  @objc final public func stop() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+}
+@objc public enum TiCloudStorageAudioOutputState : Swift.Int {
+  case idle = 0
+  case buffering = 1
+  case playing = 2
+  case failed = 3
+  case paused = 4
+  case completed = 5
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public protocol TiCloudStorageAudioOutputDelegate : ObjectiveC.NSObjectProtocol {
+  @objc optional func audioOutput(_ output: TiRTC.TiCloudStorageAudioOutput, didChangeState state: TiRTC.TiCloudStorageAudioOutputState)
+  @objc optional func audioOutput(_ output: TiRTC.TiCloudStorageAudioOutput, didFailWithCode code: Swift.Int32)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiCloudStorageAudioOutput : ObjectiveC.NSObject, TiRTC.TiRtcAudioOutputDelegate {
+  @objc weak final public var delegate: (any TiRTC.TiCloudStorageAudioOutputDelegate)?
+  @objc final public var state: TiRTC.TiCloudStorageAudioOutputState {
+    get
+  }
+  @objc override dynamic public init()
+  @objc final public func attach(replay: TiRTC.TiCloudStorageReplay, channelId: Swift.UInt8) -> Swift.Int32
+  @objc final public func setVolume(_ volumePercent: Swift.UInt32) -> Swift.Int32
+  @objc final public func detach() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc final public func audioOutput(_ output: TiRTC.TiRtcAudioOutput, didChangeState state: TiRTC.TiRtcAudioOutputState)
+  @objc final public func audioOutput(_ output: TiRTC.TiRtcAudioOutput, didFailWithCode code: Swift.Int32, message: Swift.String?)
+  @objc deinit
+}
+@objc public enum TiCloudStorageVideoOutputState : Swift.Int {
+  case idle = 0
+  case buffering = 1
+  case rendering = 2
+  case failed = 3
+  case paused = 4
+  case completed = 5
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public protocol TiCloudStorageVideoOutputDelegate : ObjectiveC.NSObjectProtocol {
+  @objc optional func videoOutput(_ output: TiRTC.TiCloudStorageVideoOutput, didChangeState state: TiRTC.TiCloudStorageVideoOutputState)
+  @objc optional func videoOutput(_ output: TiRTC.TiCloudStorageVideoOutput, didFailWithCode code: Swift.Int32)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiCloudStorageVideoOutput : ObjectiveC.NSObject, TiRTC.TiRtcVideoOutputDelegate {
+  @objc weak final public var delegate: (any TiRTC.TiCloudStorageVideoOutputDelegate)?
+  @objc final public var state: TiRTC.TiCloudStorageVideoOutputState {
+    get
+  }
+  @objc override dynamic public init()
+  @objc final public func attachView(_ view: TiRTC.TiRtcPlatformView) -> Swift.Int32
+  @objc final public func detachView() -> Swift.Int32
+  @objc final public func attach(replay: TiRTC.TiCloudStorageReplay, channelId: Swift.UInt8) -> Swift.Int32
+  #if compiler(>=5.3) && $AsyncAwait
+  @_Concurrency.MainActor @nonobjc final public func takeSnapshot() async -> TiRTC.TiCloudStorageSnapshotResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(takeSnapshotWithCompletion:) @_Concurrency.MainActor final public func takeSnapshotForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiCloudStorageSnapshotResult) -> Swift.Void)
+  #endif
+  @objc final public func detach() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc final public func videoOutput(_ output: TiRTC.TiRtcVideoOutput, didChangeState state: TiRTC.TiRtcVideoOutputState)
+  @objc final public func videoOutput(_ output: TiRTC.TiRtcVideoOutput, didChangeRenderSize size: CoreFoundation.CGSize)
+  @objc final public func videoOutput(_ output: TiRTC.TiRtcVideoOutput, didFailWithCode code: Swift.Int32, message: Swift.String?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageRecordingFile : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let path: Swift.String
+  @objc final public let durationMs: Swift.Int64
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func delete() async -> Swift.Int32
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(deleteWithCompletion:) final public func deleteForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (Swift.Int32) -> Swift.Void)
+  #endif
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageSnapshotFile : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let path: Swift.String
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func delete() async -> Swift.Int32
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(deleteWithCompletion:) final public func deleteForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (Swift.Int32) -> Swift.Void)
+  #endif
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageRecordingResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let file: TiRTC.TiCloudStorageRecordingFile?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageSnapshotResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let file: TiRTC.TiCloudStorageSnapshotFile?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageRecordingTaskStartResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let task: TiRTC.TiCloudStorageRecordingTask?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageRecordingTask : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func stop() async -> TiRTC.TiCloudStorageRecordingResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(stopWithCompletion:) final public func stopForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiCloudStorageRecordingResult) -> Swift.Void)
+  #endif
+  @objc deinit
+}
+@objc @objcMembers final public class TiCloudStorageExportProgress : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let fraction: Swift.Double
+  @objc final public let coveredDurationMs: Swift.Int64
+  @objc public init(fraction: Swift.Double, coveredDurationMs: Swift.Int64)
+  @objc deinit
+}
+@objc @objcMembers final public class TiCloudStorageExportSegment : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let sourceRange: TiRTC.TiCloudStorageRecordingRange
+  @objc final public let outputStartMs: Swift.Int64
+  @objc final public let outputEndMs: Swift.Int64
+  @objc public init(sourceRange: TiRTC.TiCloudStorageRecordingRange, outputStartMs: Swift.Int64, outputEndMs: Swift.Int64)
+  @objc deinit
+}
+@objc public enum TiCloudStorageExportTermination : Swift.Int {
+  case exhausted = 0
+  case interrupted = 1
+  case cancelled = 2
+  case failed = 3
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers final public class TiCloudStorageExportReport : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let requestedRange: TiRTC.TiCloudStorageRecordingRange
+  @objc final public let coveredDurationMs: Swift.Int64
+  @objc final public let segments: [TiRTC.TiCloudStorageExportSegment]
+  @objc final public let gaps: [TiRTC.TiCloudStorageRecordingGap]
+  @objc final public let unprocessedRanges: [TiRTC.TiCloudStorageRecordingRange]
+  @objc final public let complete: Swift.Bool
+  @objc final public let termination: TiRTC.TiCloudStorageExportTermination
+  @objc final public let cause: Swift.Int32
+  @objc public init(requestedRange: TiRTC.TiCloudStorageRecordingRange, coveredDurationMs: Swift.Int64, segments: [TiRTC.TiCloudStorageExportSegment], gaps: [TiRTC.TiCloudStorageRecordingGap], unprocessedRanges: [TiRTC.TiCloudStorageRecordingRange], complete: Swift.Bool, termination: TiRTC.TiCloudStorageExportTermination, cause: Swift.Int32)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageExportResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let file: TiRTC.TiCloudStorageRecordingFile?
+  @objc final public let report: TiRTC.TiCloudStorageExportReport?
+  @objc deinit
+}
+@objc @objcMembers final public class TiCloudStorageExportRequest : ObjectiveC.NSObject {
+  @objc final public let startTimeMs: Swift.Int64
+  @objc final public let endTimeMs: Swift.Int64
+  @objc final public let videoChannelId: Swift.Int
+  @objc final public let audioChannelId: Foundation.NSNumber?
+  @objc public init(startTimeMs: Swift.Int64, endTimeMs: Swift.Int64, videoChannelId: Swift.Int, audioChannelId: Foundation.NSNumber? = nil)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageExportTaskStartResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let task: TiRTC.TiCloudStorageExportTask?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiCloudStorageExportTask : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public var progress: Swift.Double {
+    @objc get
+  }
+  @objc final public var progressDetail: TiRTC.TiCloudStorageExportProgress {
+    @objc get
+  }
+  @objc final public var report: TiRTC.TiCloudStorageExportReport? {
+    @objc get
+  }
+  @objc final public func cancel() -> Swift.Int32
+  @objc final public func stop() -> Swift.Int32
+  @objc deinit
+}
+@objc public enum TiRawDumpStopReason : Swift.Int {
+  case unknown = 0
+  case user = 1
+  case timeLimit = 2
+  case byteLimit = 3
+  case sourceClosed = 4
+  case resourceLimit = 5
+  case writeFailed = 6
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers final public class TiRtcRawDumpOptions : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let audioStreamIds: [Foundation.NSNumber]
+  @objc final public let videoStreamIds: [Foundation.NSNumber]
+  @objc final public let uplinkAudioStreamIds: [Foundation.NSNumber]
+  @objc convenience public init(audioStreamIds: [Foundation.NSNumber], videoStreamIds: [Foundation.NSNumber])
+  @objc public init(audioStreamIds: [Foundation.NSNumber], videoStreamIds: [Foundation.NSNumber], uplinkAudioStreamIds: [Foundation.NSNumber])
+  @objc deinit
+}
+@objc @objcMembers final public class TiCloudStorageRawDumpOptions : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let audioChannelIds: [Foundation.NSNumber]
+  @objc final public let videoChannelIds: [Foundation.NSNumber]
+  @objc public init(audioChannelIds: [Foundation.NSNumber], videoChannelIds: [Foundation.NSNumber])
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRawDumpArchive : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let captureId: Swift.String
+  @objc final public let path: Swift.String
+  @objc final public let size: Swift.UInt64
+  @objc final public let sha256: Swift.String
+  @objc final public let capturedDurationMs: Swift.UInt64
+  @objc final public let captureComplete: Swift.Bool
+  @objc final public let stopReason: TiRTC.TiRawDumpStopReason
+  @objc final public let unsavedPacketCount: Swift.UInt64
+  @objc final public let unsavedByteCount: Swift.UInt64
+  @objc final public let empty: Swift.Bool
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRawDumpStartResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let dump: TiRTC.TiRawDump?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRawDumpStopResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let archive: TiRTC.TiRawDumpArchive?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRawDump : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc deinit
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func stop() async -> TiRTC.TiRawDumpStopResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(stopWithCompletion:) final public func stopForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiRawDumpStopResult) -> Swift.Void)
+  #endif
+}
+extension TiRTC.TiRtcConn {
+  #if compiler(>=5.3) && $AsyncAwait
+  @_Concurrency.MainActor @nonobjc final public func startRawDump(options: TiRTC.TiRtcRawDumpOptions) async -> TiRTC.TiRawDumpStartResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(startRawDumpWithOptions:completion:) final public func startRawDumpForObjectiveC(options: TiRTC.TiRtcRawDumpOptions, completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiRawDumpStartResult) -> Swift.Void)
+  #endif
+}
+extension TiRTC.TiCloudStorageReplay {
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func startRawDump(options: TiRTC.TiCloudStorageRawDumpOptions) async -> TiRTC.TiRawDumpStartResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(startRawDumpWithOptions:completion:) final public func startRawDumpForObjectiveC(options: TiRTC.TiCloudStorageRawDumpOptions, completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiRawDumpStartResult) -> Swift.Void)
+  #endif
+}
+@objc public enum TiRtcConnState : Swift.Int {
+  case idle = 0
+  case connecting = 1
+  case connected = 2
+  case disconnected = 3
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcInitOptions : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc convenience public init(appId: Swift.String)
+  @objc final public var appId: Swift.String
+  @objc final public var endpoint: Swift.String
+  @objc final public var consoleLogEnabled: Swift.Bool
+  @objc deinit
+}
+@objc public protocol TiRtcConnDelegate : ObjectiveC.NSObjectProtocol {
+  @objc optional func conn(_ conn: TiRTC.TiRtcConn, didChangeState state: TiRTC.TiRtcConnState, errorCode: Swift.Int32)
+  @objc optional func conn(_ conn: TiRTC.TiRtcConn, didReceiveCommand commandId: Swift.UInt32, data: Foundation.Data)
+  @objc optional func conn(_ conn: TiRTC.TiRtcConn, didReceiveStreamMessage streamId: Swift.UInt8, timestampMs: Swift.UInt32, data: Foundation.Data)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtc : ObjectiveC.NSObject {
+  @objc public static func initialize(_ config: TiRTC.TiRtcInitOptions) -> Swift.Int32
+  @objc public static func shutdown() -> Swift.Int32
+  @objc public static func errorToString(_ code: Swift.Int32) -> Swift.String
+  @objc public static func formatError(_ code: Swift.Int32) -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcConn : ObjectiveC.NSObject {
+  @objc weak final public var delegate: (any TiRTC.TiRtcConnDelegate)?
+  @objc public init(delegate: (any TiRTC.TiRtcConnDelegate)? = nil)
+  @objc final public var state: TiRTC.TiRtcConnState {
+    @objc get
+  }
+  @objc final public func connect(remoteId: Swift.String, token: Swift.String) -> Swift.Int32
+  @objc final public func disconnect() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc final public func sendCommand(commandId: Swift.UInt32, data: Foundation.Data) -> Swift.Int32
+  @objc final public func sendStreamMessage(streamId: Swift.UInt8, timestampMs: Swift.UInt32, data: Foundation.Data) -> Swift.Int32
+  @objc final public func subscribeVideo(streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func unsubscribeVideo(streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func subscribeAudio(streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func unsubscribeAudio(streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func requestKeyFrame(streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func getMetricsSnapshot() -> TiRTC.TiRtcConnMetricsResult
+  @objc deinit
+}
+@objc public enum TiRtcLogLevel : Swift.Int {
+  case debug = 1
+  case info = 2
+  case warning = 3
+  case error = 4
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @objcMembers final public class TiRtcLogUploadResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let logId: Swift.String?
+  @objc final public var succeeded: Swift.Bool {
+    @objc get
+  }
+  @objc public init(code: Swift.Int32, logId: Swift.String?)
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcLogging : ObjectiveC.NSObject {
+  @objc public static func d(_ tag: Swift.String, _ message: Swift.String)
+  @objc public static func i(_ tag: Swift.String, _ message: Swift.String)
+  @objc public static func w(_ tag: Swift.String, _ message: Swift.String)
+  @objc public static func e(_ tag: Swift.String, _ message: Swift.String)
+  @objc public static func log(level: TiRTC.TiRtcLogLevel, tag: Swift.String, message: Swift.String)
+  @objc @discardableResult
+  public static func upload(completion: @escaping (TiRTC.TiRtcLogUploadResult) -> Swift.Void) -> Swift.Int32
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public enum TiRtcInputState : Swift.Int {
+  case idle = 0
+  case running = 1
+  case stopped = 2
+  case failed = 3
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcAudioInputMode : Swift.Int {
+  case builtIn = 0
+  case custom = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@available(*, deprecated, message: "Use TiRtcAudioInputOptions.media with Nano media numbers")
+@objc public enum TiRtcAudioCodec : Swift.Int {
+  case g711a = 1
+  case aac = 2
+  case pcm = 3
+  case opus = 4
+  case amr = 5
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcAudioSampleRate : Swift.Int {
+  case rate8k = 8000
+  case rate16k = 16000
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcAudioChannelCount : Swift.Int {
+  case mono = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcAudioAecMode : Swift.Int {
+  case disabled = 0
+  case enabled = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcAudioAgcLevel : Swift.Int {
+  case disabled = 0
+  case low = 1
+  case medium = 2
+  case high = 3
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcAudioAnsLevel : Swift.Int {
+  case disabled = 0
+  case low = 1
+  case medium = 2
+  case high = 3
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcAudioInputOptions : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc final public var media: Swift.Int
+  @objc @available(*, deprecated, message: "Use media; -1 keeps the legacy codec selection")
+  final public var codec: TiRTC.TiRtcAudioCodec {
+    @objc get
+    @objc set
+  }
+  @objc final public var sampleRate: TiRTC.TiRtcAudioSampleRate
+  @objc final public var channels: TiRTC.TiRtcAudioChannelCount
+  @objc final public var aecMode: TiRTC.TiRtcAudioAecMode
+  @objc final public var agcLevel: TiRTC.TiRtcAudioAgcLevel
+  @objc final public var ansLevel: TiRTC.TiRtcAudioAnsLevel
+  @objc final public var mode: TiRTC.TiRtcAudioInputMode
+  @objc final public var captureEnabled: Swift.Bool
+  @objc deinit
+}
+@objc public protocol TiRtcAudioInputDelegate {
+  @objc optional func audioInput(_ input: TiRTC.TiRtcAudioInput, didChangeState state: TiRTC.TiRtcInputState)
+  @objc optional func audioInput(_ input: TiRTC.TiRtcAudioInput, didFailWithCode code: Swift.Int32, message: Swift.String?)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcAudioInput : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc weak final public var delegate: (any TiRTC.TiRtcAudioInputDelegate)?
+  @objc final public var onPCMCaptured: ((Foundation.Data) -> Swift.Void)? {
+    @objc get
+    @objc set
+  }
+  @objc final public class var errorBufferFull: Swift.Int32 {
+    @objc get
+  }
+  @objc final public var state: TiRTC.TiRtcInputState {
+    @objc get
+  }
+  @objc final public func setOptions(_ options: TiRTC.TiRtcAudioInputOptions) -> Swift.Int32
+  @objc final public func submitPCM(_ pcm: Foundation.Data) -> Swift.Int32
+  @objc final public func start() -> Swift.Int32
+  @objc final public func attach(connection: TiRTC.TiRtcConn, streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func detach(connection: TiRTC.TiRtcConn) -> Swift.Int32
+  @objc final public func stop() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+}
+@objc public enum TiRtcAudioOutputState : Swift.Int {
+  case idle = 0
+  case buffering = 1
+  case playing = 2
+  case failed = 3
+  case paused = 4
+  case completed = 5
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcAudioOutputOptions : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc final public var agcLevel: TiRTC.TiRtcAudioAgcLevel
+  @objc final public var ansLevel: TiRTC.TiRtcAudioAnsLevel
+  @objc final public var bufferStrategy: TiRTC.TiRtcOutputBufferStrategy
+  @objc final public var maxBufferWatermarkMs: Foundation.NSNumber?
+  @objc deinit
+}
+@objc public protocol TiRtcAudioOutputDelegate : ObjectiveC.NSObjectProtocol {
+  @objc optional func audioOutput(_ output: TiRTC.TiRtcAudioOutput, didChangeState state: TiRTC.TiRtcAudioOutputState)
+  @objc optional func audioOutput(_ output: TiRTC.TiRtcAudioOutput, didFailWithCode code: Swift.Int32, message: Swift.String?)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcAudioOutput : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc weak final public var delegate: (any TiRTC.TiRtcAudioOutputDelegate)?
+  @objc final public var state: TiRTC.TiRtcAudioOutputState {
+    @objc get
+  }
+  @objc final public func configure(_ options: TiRTC.TiRtcAudioOutputOptions) -> Swift.Int32
+  @objc final public func setVolume(_ volumePercent: Swift.UInt32) -> Swift.Int32
+  @objc final public func attach(connection: TiRTC.TiRtcConn, streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func detach() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+  @objc final public func getMetricsSnapshot() -> TiRTC.TiRtcAudioOutputMetricsResult
+  @objc final public func getContinuityMetricsSnapshot() -> TiRTC.TiRtcAudioOutputContinuityMetricsResult
+  @objc final public func resetMetricsSession() -> Swift.Int32
+  @objc final public func getDebugSnapshot() -> TiRTC.TiRtcAudioOutputDebugSnapshotResult
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcAudioSessionLeaseResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let lease: TiRTC.TiRtcAudioSessionLease?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcAudioSessionLease : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc public static func acquire() -> TiRTC.TiRtcAudioSessionLeaseResult
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcConnServiceConfig : ObjectiveC.NSObject {
+  @objc public init(deviceId: Swift.String, deviceSecretKey: Swift.String, clientId: Swift.String)
+  @objc final public let deviceId: Swift.String
+  @objc final public let deviceSecretKey: Swift.String
+  @objc final public let clientId: Swift.String
+  @objc deinit
+}
+@objc public protocol TiRtcConnServiceDelegate {
+  @objc optional func connServiceDidStart(_ service: TiRTC.TiRtcConnService)
+  @objc optional func connServiceDidStop(_ service: TiRTC.TiRtcConnService)
+  @objc optional func connService(_ service: TiRTC.TiRtcConnService, didAccept connection: TiRTC.TiRtcConn)
+  @objc optional func connService(_ service: TiRTC.TiRtcConnService, didFailWithCode code: Swift.Int32, message: Swift.String?)
+}
+@objc @objcMembers final public class TiRtcConnService : ObjectiveC.NSObject {
+  @objc public init(_ config: TiRTC.TiRtcConnServiceConfig)
+  @objc convenience public init(config: TiRTC.TiRtcConnServiceConfig)
+  @objc weak final public var delegate: (any TiRTC.TiRtcConnServiceDelegate)?
+  @objc final public func start() -> Swift.Int32
+  @objc final public func stop() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcConnMetricsResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let snapshot: TiRTC.TiRtcConnMetricsSnapshot?
+  @objc public init(code: Swift.Int32, snapshot: TiRTC.TiRtcConnMetricsSnapshot?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcConnMetricsSnapshot : ObjectiveC.NSObject {
+  @objc final public let hasConnectStart: Swift.Bool
+  @objc final public let hasConnected: Swift.Bool
+  @objc final public let connectStartMonotonicMs: Swift.Int64
+  @objc final public let connectedMonotonicMs: Swift.Int64
+  @objc final public var isReady: Swift.Bool {
+    @objc get
+  }
+  @nonobjc final public var connectDurationMs: Swift.Int64? {
+    get
+  }
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcOutputStutterMetrics : ObjectiveC.NSObject {
+  @objc final public let stutterThresholdMs: Swift.Int64
+  @objc final public let outputDurationMs: Swift.Int64
+  @objc final public let stutterTotalMs: Swift.Int64
+  @objc final public let stutterCount: Swift.Int64
+  @objc final public let stutterPeakMs: Swift.Int64
+  @objc final public let stutterAverageMs: Swift.Int64
+  @objc final public let stutterRate: Swift.Double
+  @nonobjc public init(stutterThresholdMs: Swift.Int64, outputDurationMs: Swift.Int64, stutterTotalMs: Swift.Int64, stutterCount: Swift.Int64, stutterPeakMs: Swift.Int64, stutterAverageMs: Swift.Int64, stutterRate: Swift.Double)
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcOutputStartupMetrics : ObjectiveC.NSObject {
+  @objc final public let hasConnectStart: Swift.Bool
+  @objc final public let hasConnected: Swift.Bool
+  @objc final public let hasFirstPacket: Swift.Bool
+  @objc final public let hasFirstOutput: Swift.Bool
+  @objc final public let connectStartMonotonicMs: Swift.Int64
+  @objc final public let connectedMonotonicMs: Swift.Int64
+  @objc final public let firstPacketMonotonicMs: Swift.Int64
+  @objc final public let firstOutputMonotonicMs: Swift.Int64
+  @objc final public let firstPacketAfterConnectedMs: Swift.Int64
+  @objc final public let firstOutputAfterConnectedMs: Swift.Int64
+  @objc final public let timeToFirstOutputMs: Swift.Int64
+  @nonobjc public init(hasConnectStart: Swift.Bool, hasConnected: Swift.Bool, hasFirstPacket: Swift.Bool, hasFirstOutput: Swift.Bool, connectStartMonotonicMs: Swift.Int64, connectedMonotonicMs: Swift.Int64, firstPacketMonotonicMs: Swift.Int64, firstOutputMonotonicMs: Swift.Int64, firstPacketAfterConnectedMs: Swift.Int64, firstOutputAfterConnectedMs: Swift.Int64, timeToFirstOutputMs: Swift.Int64)
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcAudioOutputMetricsResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let snapshot: TiRTC.TiRtcAudioOutputMetricsSnapshot?
+  @objc public init(code: Swift.Int32, snapshot: TiRTC.TiRtcAudioOutputMetricsSnapshot?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcAudioOutputMetricsSnapshot : ObjectiveC.NSObject {
+  @objc final public let startup: TiRTC.TiRtcOutputStartupMetrics
+  @objc final public let stutter: TiRTC.TiRtcOutputStutterMetrics
+  @objc final public let estimatedOutputLatencyMs: Swift.Int64
+  @objc final public let audioCodec: Swift.Int32
+  @objc final public let audioSampleRateHz: Swift.Int64
+  @objc final public let audioChannels: Swift.Int64
+  @objc final public let audioInputBitrateKbps: Swift.Double
+  @objc final public let audioInputPacketRate: Swift.Double
+  @objc final public let audioRenderCallbackRate: Swift.Double
+  @objc final public let statsRefreshIntervalMs: Swift.Int64
+  @objc final public let statsUpdatedAtMs: Swift.Int64
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcAudioOutputContinuityMetricsResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let snapshot: TiRTC.TiRtcAudioOutputContinuityMetricsSnapshot?
+  @objc public init(code: Swift.Int32, snapshot: TiRTC.TiRtcAudioOutputContinuityMetricsSnapshot?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcAudioOutputContinuityMetricsSnapshot : ObjectiveC.NSObject {
+  @objc final public let observedSourceFrameCount: Swift.Int64
+  @objc final public let acceptedSourceFrameCount: Swift.Int64
+  @objc final public let missingSourceDurationMs: Swift.Int64
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcAudioOutputDebugSnapshotResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let snapshot: TiRTC.TiRtcAudioOutputDebugSnapshot?
+  @objc public init(code: Swift.Int32, snapshot: TiRTC.TiRtcAudioOutputDebugSnapshot?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcAudioOutputDebugSnapshot : ObjectiveC.NSObject {
+  @objc final public let codec: Swift.Int32
+  @objc final public let sampleRate: Swift.Int32
+  @objc final public let channels: Swift.Int32
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcVideoOutputMetricsResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let snapshot: TiRTC.TiRtcVideoOutputMetricsSnapshot?
+  @objc public init(code: Swift.Int32, snapshot: TiRTC.TiRtcVideoOutputMetricsSnapshot?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcVideoOutputMetricsSnapshot : ObjectiveC.NSObject {
+  @objc final public let startup: TiRTC.TiRtcOutputStartupMetrics
+  @objc final public let stutter: TiRTC.TiRtcOutputStutterMetrics
+  @objc final public let estimatedOutputLatencyMs: Swift.Int64
+  @objc final public let videoCodec: Swift.Int32
+  @objc final public let videoWidth: Swift.Int64
+  @objc final public let videoHeight: Swift.Int64
+  @objc final public let decoderBackend: Swift.Int32
+  @objc final public let videoInputBitrateKbps: Swift.Double
+  @objc final public let videoInputFps: Swift.Double
+  @objc final public let videoDecodedFps: Swift.Double
+  @objc final public let videoRenderFps: Swift.Double
+  @objc final public let statsRefreshIntervalMs: Swift.Int64
+  @objc final public let statsUpdatedAtMs: Swift.Int64
+  @objc deinit
+}
+@objc @objcMembers final public class TiRtcVideoOutputDebugSnapshotResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let snapshot: TiRTC.TiRtcVideoOutputDebugSnapshot?
+  @objc public init(code: Swift.Int32, snapshot: TiRTC.TiRtcVideoOutputDebugSnapshot?)
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcVideoOutputDebugSnapshot : ObjectiveC.NSObject {
+  @objc final public let codec: Swift.Int32
+  @objc final public let bitstreamFormat: Swift.Int32
+  @objc final public let width: Swift.Int32
+  @objc final public let height: Swift.Int32
+  @objc final public let decoderPreference: Swift.Int32
+  @objc final public let resolvedDecoderBackend: Swift.Int32
+  @objc deinit
+}
+@objc public enum TiRtcOutputBufferStrategy : Swift.Int {
+  case automatic = 0
+  case noBuffer = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcRecordingFile : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let path: Swift.String
+  @objc final public let durationMs: Swift.Int64
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func delete() async -> Swift.Int32
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(deleteWithCompletion:) final public func deleteForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (Swift.Int32) -> Swift.Void)
+  #endif
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcSnapshotFile : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let path: Swift.String
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func delete() async -> Swift.Int32
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(deleteWithCompletion:) final public func deleteForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (Swift.Int32) -> Swift.Void)
+  #endif
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcRecordingResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let file: TiRTC.TiRtcRecordingFile?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcSnapshotResult : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let code: Swift.Int32
+  @objc final public let file: TiRTC.TiRtcSnapshotFile?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcRecordingTaskStartResult : ObjectiveC.NSObject {
+  @objc final public let code: Swift.Int32
+  @objc final public let task: TiRTC.TiRtcRecordingTask?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class TiRtcRecordingTask : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  #if compiler(>=5.3) && $AsyncAwait
+  @nonobjc final public func stop() async -> TiRTC.TiRtcRecordingResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(stopWithCompletion:) final public func stopForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiRtcRecordingResult) -> Swift.Void)
+  #endif
+  @objc deinit
+}
+extension TiRTC.TiRtcConn {
+  @objc final public func startRecording(videoStreamId: Swift.Int32, audioStreamId: Foundation.NSNumber? = nil) -> TiRTC.TiRtcRecordingTaskStartResult
+}
+extension TiRTC.TiRtcVideoOutput {
+  #if compiler(>=5.3) && $AsyncAwait
+  @_Concurrency.MainActor @nonobjc final public func takeSnapshot() async -> TiRTC.TiRtcSnapshotResult
+  #endif
+  #if compiler(>=5.3) && $Sendable
+  @objc(takeSnapshotWithCompletion:) @_Concurrency.MainActor final public func takeSnapshotForObjectiveC(completion: @escaping @_Concurrency.MainActor @Sendable (TiRTC.TiRtcSnapshotResult) -> Swift.Void)
+  #endif
+}
+@objc public enum TiRtcVideoFrameRate : Swift.Int {
+  case fps10 = 10
+  case fps15 = 15
+  case fps30 = 30
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcCameraFacing : Swift.Int {
+  case front = 0
+  case back = 1
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcVideoInputOptions : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc final public var media: Swift.Int
+  @objc final public var width: Swift.UInt32
+  @objc final public var height: Swift.UInt32
+  @objc final public var frameRate: TiRTC.TiRtcVideoFrameRate
+  @objc final public var bitrateKbps: Swift.UInt32
+  @objc final public var cameraFacing: TiRTC.TiRtcCameraFacing
+  @objc deinit
+}
+@objc public protocol TiRtcVideoInputDelegate {
+  @objc optional func videoInput(_ input: TiRTC.TiRtcVideoInput, didChangeState state: TiRTC.TiRtcInputState)
+  @objc optional func videoInput(_ input: TiRTC.TiRtcVideoInput, didChangeActualConfig size: CoreFoundation.CGSize, fps: Swift.Int32)
+  @objc optional func videoInput(_ input: TiRTC.TiRtcVideoInput, didFailWithCode code: Swift.Int32, message: Swift.String?)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcVideoInput : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc weak final public var delegate: (any TiRTC.TiRtcVideoInputDelegate)?
+  @objc final public var state: TiRTC.TiRtcInputState {
+    @objc get
+  }
+  @objc final public var outputSize: CoreFoundation.CGSize {
+    @objc get
+  }
+  @objc final public var outputFps: Swift.Int32 {
+    @objc get
+  }
+  @objc final public func setOptions(_ options: TiRTC.TiRtcVideoInputOptions) -> Swift.Int32
+  @objc final public func start() -> Swift.Int32
+  @objc final public func attach(connection: TiRTC.TiRtcConn, streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func detach(connection: TiRTC.TiRtcConn) -> Swift.Int32
+  @objc final public func attachPreview(to view: TiRTC.TiRtcPlatformView) -> Swift.Int32
+  @objc final public func detachPreview() -> Swift.Int32
+  @objc final public func stop() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+}
+public typealias TiRtcPlatformView = AppKit.NSView
+@objc public enum TiRtcVideoOutputState : Swift.Int {
+  case idle = 0
+  case buffering = 1
+  case rendering = 2
+  case failed = 3
+  case paused = 4
+  case completed = 5
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum TiRtcVideoDecoderPreference : Swift.Int {
+  case auto = 0
+  case software = 1
+  case hardware = 2
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcVideoOutputOptions : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc final public var decoderPreference: TiRTC.TiRtcVideoDecoderPreference
+  @objc final public var bufferStrategy: TiRTC.TiRtcOutputBufferStrategy
+  @objc final public var maxBufferWatermarkMs: Foundation.NSNumber?
+  @objc deinit
+}
+@objc public protocol TiRtcVideoOutputDelegate : ObjectiveC.NSObjectProtocol {
+  @objc optional func videoOutput(_ output: TiRTC.TiRtcVideoOutput, didChangeState state: TiRTC.TiRtcVideoOutputState)
+  @objc optional func videoOutput(_ output: TiRTC.TiRtcVideoOutput, didChangeRenderSize size: CoreFoundation.CGSize)
+  @objc optional func videoOutput(_ output: TiRTC.TiRtcVideoOutput, didFailWithCode code: Swift.Int32, message: Swift.String?)
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class TiRtcVideoOutput : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc weak final public var delegate: (any TiRTC.TiRtcVideoOutputDelegate)?
+  @objc final public var state: TiRTC.TiRtcVideoOutputState {
+    @objc get
+  }
+  @objc final public var renderSize: CoreFoundation.CGSize {
+    @objc get
+  }
+  @objc final public func setOptions(_ options: TiRTC.TiRtcVideoOutputOptions) -> Swift.Int32
+  @objc final public func attachView(_ view: TiRTC.TiRtcPlatformView) -> Swift.Int32
+  @objc final public func detachView() -> Swift.Int32
+  @objc final public func attach(connection: TiRTC.TiRtcConn, streamId: Swift.UInt8) -> Swift.Int32
+  @objc final public func detach() -> Swift.Int32
+  @objc @discardableResult
+  final public func dispose() -> Swift.Int32
+  @objc deinit
+  @objc final public func getMetricsSnapshot() -> TiRTC.TiRtcVideoOutputMetricsResult
+  @objc final public func resetMetricsSession() -> Swift.Int32
+  @objc final public func getDebugSnapshot() -> TiRTC.TiRtcVideoOutputDebugSnapshotResult
+}
+extension TiRTC.TiCloudStorageRecordingTrackKind : Swift.Equatable {}
+extension TiRTC.TiCloudStorageRecordingTrackKind : Swift.Hashable {}
+extension TiRTC.TiCloudStorageRecordingTrackKind : Swift.RawRepresentable {}
+extension TiRTC.TiCloudStorageRecordingGapReason : Swift.Equatable {}
+extension TiRTC.TiCloudStorageRecordingGapReason : Swift.Hashable {}
+extension TiRTC.TiCloudStorageRecordingGapReason : Swift.RawRepresentable {}
+extension TiRTC.TiCloudStorageCallbackThread : Swift.Equatable {}
+extension TiRTC.TiCloudStorageCallbackThread : Swift.Hashable {}
+extension TiRTC.TiCloudStorageCallbackThread : Swift.RawRepresentable {}
+extension TiRTC.TiCloudStorageReplaySpeed : Swift.Equatable {}
+extension TiRTC.TiCloudStorageReplaySpeed : Swift.Hashable {}
+extension TiRTC.TiCloudStorageReplaySpeed : Swift.RawRepresentable {}
+extension TiRTC.TiCloudStorageAudioOutputState : Swift.Equatable {}
+extension TiRTC.TiCloudStorageAudioOutputState : Swift.Hashable {}
+extension TiRTC.TiCloudStorageAudioOutputState : Swift.RawRepresentable {}
+extension TiRTC.TiCloudStorageVideoOutputState : Swift.Equatable {}
+extension TiRTC.TiCloudStorageVideoOutputState : Swift.Hashable {}
+extension TiRTC.TiCloudStorageVideoOutputState : Swift.RawRepresentable {}
+extension TiRTC.TiCloudStorageExportTermination : Swift.Equatable {}
+extension TiRTC.TiCloudStorageExportTermination : Swift.Hashable {}
+extension TiRTC.TiCloudStorageExportTermination : Swift.RawRepresentable {}
+extension TiRTC.TiRawDumpStopReason : Swift.Equatable {}
+extension TiRTC.TiRawDumpStopReason : Swift.Hashable {}
+extension TiRTC.TiRawDumpStopReason : Swift.RawRepresentable {}
+extension TiRTC.TiRtcConnState : Swift.Equatable {}
+extension TiRTC.TiRtcConnState : Swift.Hashable {}
+extension TiRTC.TiRtcConnState : Swift.RawRepresentable {}
+extension TiRTC.TiRtcLogLevel : Swift.Equatable {}
+extension TiRTC.TiRtcLogLevel : Swift.Hashable {}
+extension TiRTC.TiRtcLogLevel : Swift.RawRepresentable {}
+extension TiRTC.TiRtcInputState : Swift.Equatable {}
+extension TiRTC.TiRtcInputState : Swift.Hashable {}
+extension TiRTC.TiRtcInputState : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioInputMode : Swift.Equatable {}
+extension TiRTC.TiRtcAudioInputMode : Swift.Hashable {}
+extension TiRTC.TiRtcAudioInputMode : Swift.RawRepresentable {}
+@available(*, deprecated, message: "Use TiRtcAudioInputOptions.media with Nano media numbers")
+extension TiRTC.TiRtcAudioCodec : Swift.Equatable {}
+@available(*, deprecated, message: "Use TiRtcAudioInputOptions.media with Nano media numbers")
+extension TiRTC.TiRtcAudioCodec : Swift.Hashable {}
+@available(*, deprecated, message: "Use TiRtcAudioInputOptions.media with Nano media numbers")
+extension TiRTC.TiRtcAudioCodec : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioSampleRate : Swift.Equatable {}
+extension TiRTC.TiRtcAudioSampleRate : Swift.Hashable {}
+extension TiRTC.TiRtcAudioSampleRate : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioChannelCount : Swift.Equatable {}
+extension TiRTC.TiRtcAudioChannelCount : Swift.Hashable {}
+extension TiRTC.TiRtcAudioChannelCount : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioAecMode : Swift.Equatable {}
+extension TiRTC.TiRtcAudioAecMode : Swift.Hashable {}
+extension TiRTC.TiRtcAudioAecMode : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioAgcLevel : Swift.Equatable {}
+extension TiRTC.TiRtcAudioAgcLevel : Swift.Hashable {}
+extension TiRTC.TiRtcAudioAgcLevel : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioAnsLevel : Swift.Equatable {}
+extension TiRTC.TiRtcAudioAnsLevel : Swift.Hashable {}
+extension TiRTC.TiRtcAudioAnsLevel : Swift.RawRepresentable {}
+extension TiRTC.TiRtcAudioOutputState : Swift.Equatable {}
+extension TiRTC.TiRtcAudioOutputState : Swift.Hashable {}
+extension TiRTC.TiRtcAudioOutputState : Swift.RawRepresentable {}
+extension TiRTC.TiRtcOutputBufferStrategy : Swift.Equatable {}
+extension TiRTC.TiRtcOutputBufferStrategy : Swift.Hashable {}
+extension TiRTC.TiRtcOutputBufferStrategy : Swift.RawRepresentable {}
+extension TiRTC.TiRtcVideoFrameRate : Swift.Equatable {}
+extension TiRTC.TiRtcVideoFrameRate : Swift.Hashable {}
+extension TiRTC.TiRtcVideoFrameRate : Swift.RawRepresentable {}
+extension TiRTC.TiRtcCameraFacing : Swift.Equatable {}
+extension TiRTC.TiRtcCameraFacing : Swift.Hashable {}
+extension TiRTC.TiRtcCameraFacing : Swift.RawRepresentable {}
+extension TiRTC.TiRtcVideoOutputState : Swift.Equatable {}
+extension TiRTC.TiRtcVideoOutputState : Swift.Hashable {}
+extension TiRTC.TiRtcVideoOutputState : Swift.RawRepresentable {}
+extension TiRTC.TiRtcVideoDecoderPreference : Swift.Equatable {}
+extension TiRTC.TiRtcVideoDecoderPreference : Swift.Hashable {}
+extension TiRTC.TiRtcVideoDecoderPreference : Swift.RawRepresentable {}

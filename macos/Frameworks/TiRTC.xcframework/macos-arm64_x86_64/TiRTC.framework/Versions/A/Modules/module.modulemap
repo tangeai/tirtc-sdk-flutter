@@ -1,0 +1,4 @@
+module TiRTC {
+header "TiRTC-Swift.h"
+export *
+}
