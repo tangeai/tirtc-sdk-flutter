@@ -1,0 +1,11 @@
+{
+  "module": {
+    "name": "tirtc_flutter",
+    "type": "har",
+    "deviceTypes": [
+      "phone",
+      "tablet"
+    ],
+    "requestPermissions": []
+  }
+}
