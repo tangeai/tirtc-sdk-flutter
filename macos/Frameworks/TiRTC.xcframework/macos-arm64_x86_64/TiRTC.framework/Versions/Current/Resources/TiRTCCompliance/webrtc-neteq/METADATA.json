@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "webrtc-neteq",
+  "version": "M131.0.6778.200",
+  "kind": "source",
+  "upstream": {
+    "url": "https://webrtc.googlesource.com/src",
+    "branch": "refs/branch-heads/6778",
+    "revision": "79aff54b0fa9238ce3518dd9eaf9610cd6f22e82"
+  },
+  "source": {
+    "root": "src",
+    "tree_sha256": "1d653610a4d0864a964568e09e8d02ca634bc309e3c39a4ba8caa8cc3c5da2a1",
+    "components": []
+  },
+  "licenses": [
+    {
+      "spdx": "BSD-3-Clause",
+      "path": "LICENSES/webrtc-LICENSE",
+      "sha256": "ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482"
+    },
+    {
+      "spdx": "LicenseRef-WebRTC-Patent-Grant",
+      "path": "LICENSES/webrtc-PATENTS",
+      "sha256": "01462e2068d1a04c2274f3389773014c14ed9bc3446b28303543bd3e3c064145"
+    }
+  ],
+  "local_changes": [
+    "The source closure contains the M131 NetEqImpl decision path and its direct production dependencies. TiRTC supplies a private encoded-audio decoder factory and does not import AudioCodingModule, RTP receiver, transport, or the rest of libwebrtc.",
+    "TiRTC does not enable NACK, RTX, RED, or transport-owned recovery. Dense private sequence numbers are used only for packet identity; timing decisions consume the source RTP timestamp and the original monotonic receive time carried at the encoded ingress boundary.",
+    "PacketArrivedInfo carries an optional original-arrival sample timestamp into PacketArrivalHistory. TiRTC maps encoded-ingress monotonic receive time into NetEQ's TickTimer sample domain so insert-worker delay is not misclassified as network jitter. Remove this adaptation only when upstream NetEQ accepts original receive time in its packet-arrival estimator.",
+    "Environment::CreateForNetEq constructs the clock and field-trial subset used by this standalone source closure without importing libwebrtc task-queue or event-log owners. Access to either omitted service remains fail-closed. Remove this factory if the closure later owns those full upstream services.",
+    "NetEq::LastOperationForTiRtc exposes the already-selected operation for internal output classification and deterministic validation; it does not override decisions or form a public product contract. Remove it if upstream lifetime statistics provide per-pull operation classification.",
+    "reorder_optimizer.cc directly includes <cstdint> so int64_t is declared by its owning header set on MinGW instead of relying on a transitive include.",
+    "Shared api, common_audio, rtc_base, and Abseil headers and symbols are reused from the existing webrtc-apm 2.1 source closure at the same WebRTC M131 revision 79aff54b0fa9238ce3518dd9eaf9610cd6f22e82, avoiding duplicate strong symbols."
+  ]
+}

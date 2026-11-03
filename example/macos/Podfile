@@ -1,0 +1,60 @@
+source 'https://github.com/CocoaPods/Specs.git'
+
+require 'pathname'
+
+platform :osx, '12.0'
+
+# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'Runner', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+
+def flutter_root
+  generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'ephemeral', 'Flutter-Generated.xcconfig'), __FILE__)
+  unless File.exist?(generated_xcode_build_settings_path)
+    raise "#{generated_xcode_build_settings_path} must exist. If you're running pod install manually, make sure \"flutter pub get\" is executed first"
+  end
+
+  File.foreach(generated_xcode_build_settings_path) do |line|
+    matches = line.match(/FLUTTER_ROOT\=(.*)/)
+    return matches[1].strip if matches
+  end
+  raise "FLUTTER_ROOT not found in #{generated_xcode_build_settings_path}. Try deleting Flutter-Generated.xcconfig, then run \"flutter pub get\""
+end
+
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+flutter_macos_podfile_setup
+
+target 'Runner' do
+  use_frameworks!
+
+  # TIRTC_SOURCE_NATIVE_POD_BEGIN
+  local_tirtc_pod_path = ENV['TIRTC_LOCAL_POD_PATH']
+  tirtc_podspec = File.expand_path('../../macos/tirtc_flutter.podspec', __dir__)
+  tirtc_native_version = File.read(tirtc_podspec)[/tirtc_native_version = '([^']+)'/, 1]
+  raise "TiRTC native version is missing from #{tirtc_podspec}" if tirtc_native_version.nil?
+  ENV['TIRTC_DARWIN_NATIVE_OWNER'] = 'direct'
+  ENV['TIRTC_DARWIN_NATIVE_VERSION'] = tirtc_native_version
+  unless local_tirtc_pod_path.nil? || local_tirtc_pod_path.empty?
+    relative_tirtc_pod_path = Pathname.new(File.expand_path(local_tirtc_pod_path))
+      .relative_path_from(Pathname.new(__dir__))
+      .to_s
+    pod 'TiRTC', :path => relative_tirtc_pod_path
+  else
+    pod 'TiRTC', tirtc_native_version
+  end
+  # TIRTC_SOURCE_NATIVE_POD_END
+
+  flutter_install_all_macos_pods File.dirname(File.realpath(__FILE__))
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_macos_build_settings(target)
+  end
+end

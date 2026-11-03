@@ -1,0 +1,346 @@
+{
+  "build_identity": {
+    "fingerprint": "9352a11804fbbf7bc5ce131b0eb8772033ee982332455a3b1aa73952b8049b38",
+    "platform": "ios-arm64-simulator",
+    "profile_sha256": "bf5a4308b0e8fd168a760da022e949bda0c3654fe03c2efcdf864fb5347b4108",
+    "source_tree_sha256": "5ba0a8cd7eb681f81b46166bed91507b100e46de3fa473b8c7ed80fc921c8829"
+  },
+  "build_manifest_sha256": "6654210bd17f63a821ce8757e3aaeb487b37961aa5bf2964afbe8c0cd06aeac7",
+  "delivery_relink_coverage": {
+    "darwin_framework": {
+      "covered": true,
+      "output": "TiRTC.framework/TiRTC",
+      "reason": null,
+      "recipe": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/recipe.json",
+      "recipe_sha256": "fb288af906a8fae17d7d6e8715c1e2f7bddc901c823c6ae12b9b69fcb52cdbc9"
+    },
+    "runtime_sdk_outputs": [
+      "libtirtc_media.a"
+    ],
+    "runtime_sdk_outputs_covered": true
+  },
+  "files": [
+    {
+      "path": "LICENSES/COPYING.LGPLv2.1",
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "size": 26517
+    },
+    {
+      "path": "LICENSES/LICENSE.md",
+      "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+      "size": 4346
+    },
+    {
+      "path": "METADATA.json",
+      "sha256": "207d9bd53baf9b6eaa43832af1cbe18ed53404b705f032f76fd612041fb5e15b",
+      "size": 1338
+    },
+    {
+      "path": "SOURCE_OFFER.txt",
+      "sha256": "0c447e26111850e86eb2a142df9ad996ff5d3a138cf7f4646ea0cacdce22a18f",
+      "size": 449
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "sha256": "ef9d37ac4d6cdaa8bf1a39880065c7228dae82aa23627c4a94e5d675ede69edf",
+      "size": 31293
+    },
+    {
+      "path": "build-manifest.json",
+      "sha256": "6654210bd17f63a821ce8757e3aaeb487b37961aa5bf2964afbe8c0cd06aeac7",
+      "size": 5864
+    },
+    {
+      "path": "relink/README.md",
+      "sha256": "6d4bd7b2b76fdd618fd997326a421e660b6643ae3c8d9c1743694d4b76057f02",
+      "size": 903
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/TiRTC.o",
+      "sha256": "820d363efed8744f0df3405992a7f7fb6b5a8c6974f390e458ee2f6d5928a869",
+      "size": 1947256
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/TiRTCBridge.o",
+      "sha256": "9f2fe1e38652c948036163644684e574f94e418192fedf0b140e63beb2cc5d21",
+      "size": 104592
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCCertificate.h",
+      "sha256": "477436319055827b15b8aa0543c59edb242455fd4b2dedb3bbd273120800d2e1",
+      "size": 1368
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCConfiguration.h",
+      "sha256": "e3ce91bfe13f896efd329653b850c5e7e806896e2632b71a759541510a5d5af2",
+      "size": 10205
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCCryptoOptions.h",
+      "sha256": "9f0f20d864fb4fd58abd41bcb0c2f1050c648038308625ff5078d8e85634ef7d",
+      "size": 2337
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCDataChannel.h",
+      "sha256": "cd56d66622e2b378c3d2ed2c81f5f5e8b6d5bf4fccf966172f7cf2fe7ea895c0",
+      "size": 7197
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCDataChannelConfiguration.h",
+      "sha256": "6ffb6928167fac2ca4460e1bf76e6f60048fcf5e0b2204082f63e138fc800251",
+      "size": 1653
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCFieldTrials.h",
+      "sha256": "ecaa6f6a63c9e55c21e3d9250897703d59f0f35fc2144abe7b6aa40ab2115a70",
+      "size": 1512
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCIceCandidate.h",
+      "sha256": "431075810acc631ad5c1bbf188c547c2178ac5cd40a275271e6deca29b5d1a20",
+      "size": 1449
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCIceCandidateErrorEvent.h",
+      "sha256": "3e7884df0662530bd55a185ee817bce3f6f2ef58d66e6b769c3e28a9f4693130",
+      "size": 1642
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCIceServer.h",
+      "sha256": "8e74a4ad420d68c58212b1a48ff0f6f49c7d77e57757c5731afbdfd36ce101cf",
+      "size": 4573
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCLogging.h",
+      "sha256": "3484748623efabd127ba762807676c3c33d8a806f8289b15ff902d0ec92db0be",
+      "size": 2359
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCMacros.h",
+      "sha256": "44d6203968801af27a7e92620c9f021cf1e6d3b177bf378ec02d2ae057f66c7a",
+      "size": 1965
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCMediaConstraints.h",
+      "sha256": "a3da34e8c61698a6bfae53c752c03ea89f19c08a0b39e969dccc6efae247bb74",
+      "size": 1674
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCPeerConnection.h",
+      "sha256": "3325ee75305cfcd14b70ae5c362c309adeaa632b10f74a62fed6c793513298f8",
+      "size": 17265
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCPeerConnectionFactory.h",
+      "sha256": "8ae1635c19f54155a7ad3682ee8fd1550f3e52ee45b09f9bc9c68d015db4f85b",
+      "size": 4534
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCPeerConnectionFactoryOptions.h",
+      "sha256": "5efecc02e6c460c420e94dcb6ba0663f594dc2d417ae749893931d7b68f55c5e",
+      "size": 1092
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCSSLAdapter.h",
+      "sha256": "3c3e17c93efc321012da8d2e91f4f503433c86fa66dbca842dd2e7b115448501",
+      "size": 697
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCSSLCertificateVerifier.h",
+      "sha256": "67e9ca71f36cf0dadda6f65ebcc08c0e6cc22c57d147bacc5e00450f46509f7d",
+      "size": 692
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCSessionDescription.h",
+      "sha256": "23f5a7d49f6ceb9dcc53775e4cee4c81ef93181f751a7dfe9afcd6d2f9e74bfe",
+      "size": 1396
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/RTCStatisticsReport.h",
+      "sha256": "23701a593d8ecc07554532d9b7a2983d2153762853578de80e2e76e44becf218",
+      "size": 1892
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/WebRTC.h",
+      "sha256": "af768b4e9cc40762cf9d499b17dc0fc7a3995357ab7ca83dfcb76a73cd122887",
+      "size": 1163
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Headers/webrtc_c_api.h",
+      "sha256": "a7c45e67667cad6620ad6f30513cc7b2d878bcde5d33165d590a333e1cd10022",
+      "size": 35469
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Info.plist",
+      "sha256": "a09d1e04326c0dfcd85fd59ab0d4fa8a760c9d6bde4ee616e232ab9177be49c4",
+      "size": 777
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/Modules/module.modulemap",
+      "sha256": "3cb671b4908a77ed66fa372f5d29b7939faf6a9a82dfe76e084cc54f6aa48739",
+      "size": 93
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/inputs/frameworks/WebRTC.framework/WebRTC",
+      "sha256": "db939ea82a94c315e318a37a9e1ba1eb301c927574f40caf8cae5dd2ff8b849a",
+      "size": 7406152
+    },
+    {
+      "path": "relink/darwin-framework/ios-arm64-simulator/TiRTC-framework-relink/recipe.json",
+      "sha256": "fb288af906a8fae17d7d6e8715c1e2f7bddc901c823c6ae12b9b69fcb52cdbc9",
+      "size": 6084
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/10a4e3f84ee1abe5-libtirtc_third_tencent_xlog_zstd.a",
+      "sha256": "10a4e3f84ee1abe5ad63c16e199f92be4ac7eb97c2743b5c270de16ba39e7dd6",
+      "size": 424216
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/10d080f7413204fc-libtirtc_runtime_auth.a",
+      "sha256": "10d080f7413204fcf8030fb16e4eccac6e1468eb2ac6e52dcafc704b9cb99222",
+      "size": 132008
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/1635a20051b412aa-libtirtc_runtime_foundation_logging.a",
+      "sha256": "1635a20051b412aab4471c9eed16c283ad204accc70435d616c872dfc7089a81",
+      "size": 783472
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/1ba4b5487e0ccef3-libssl.a",
+      "sha256": "1ba4b5487e0ccef37656dd771e467bba56d1d10ec202bb6c6a7c338eb993aac9",
+      "size": 1336776
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/345851ee8a5d24bb-libTiRTC.a",
+      "sha256": "345851ee8a5d24bb773a287ee58d49a975bd205f386daefdf4796fcad824edea",
+      "size": 1181704
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/507591d11e3842ca-libtirtc_third_miniz.a",
+      "sha256": "507591d11e3842ca358f71b58700536cdcd66185ce77ee7d78c3239ebf910a1b",
+      "size": 95560
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/603449776a99caf7-libtirtc_runtime_video.a",
+      "sha256": "603449776a99caf78f14d0f64ff5812ed4653f735f052c0e0eae4e7522f78029",
+      "size": 234592
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/60fec50b167925bd-libopus.a",
+      "sha256": "60fec50b167925bdd3de1ea1ee8c5f4aaa0edd8e24ff81658f52fd8ef37ce47c",
+      "size": 609072
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/6b00c38153c0b40c-libtirtc_third_webrtc_neteq.a",
+      "sha256": "6b00c38153c0b40c532e5617e4cd3f24da42c64d9e4126fa1c182561505f9bd5",
+      "size": 526648
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/6ba7dadc96153552-libtirtc_runtime_facade.a",
+      "sha256": "6ba7dadc961535521b6eb558d18d3cc39b5c526a9551d1f59e7bdd1ec481bd94",
+      "size": 1892072
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/6f6ff86099ceedb7-libcrypto.a",
+      "sha256": "6f6ff86099ceedb7de4abb118121a602b8c352163948123832eb26f4bb9d7837",
+      "size": 6824920
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/7aefb5fb55c29498-libwebrtc-audio-processing-2.a",
+      "sha256": "7aefb5fb55c294982fe44932de11ea099e12e083ceb6fb3ff332bf35692fd66a",
+      "size": 3455872
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/8fcc0ffff79ca8ba-libtirtc_third_tencent_xlog.a",
+      "sha256": "8fcc0ffff79ca8ba46ffe7ac30b16570d43860636c0d4bb85e76ceb958d1533d",
+      "size": 225464
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/9525d53cc5a8b057-libtirtc_runtime_foundation_http.a",
+      "sha256": "9525d53cc5a8b0574b12b801b292e5900621fcc7b3a2cbe9f984eb00e6919241",
+      "size": 839776
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/9aaf82a789bd4832-libopencore-amrnb.a",
+      "sha256": "9aaf82a789bd4832dcfdd4b76c585db1f800d30d0e5a152c354f6b410f00194a",
+      "size": 252504
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/a87b215c9c9e9427-libtirtc_runtime_storage.a",
+      "sha256": "a87b215c9c9e9427cb4af74fc3e854c6387fb86690aee335b29500b6d18d7233",
+      "size": 664360
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/bdf73f18e8287ff3-libtirtc_third_tencent_xlog_comm.a",
+      "sha256": "bdf73f18e8287ff3dea4c441ace8528448b767f0f123a0a2708e873d2905cfde",
+      "size": 98264
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/cfb7ae75c4a9d3ce-libtirtc_runtime_media.a",
+      "sha256": "cfb7ae75c4a9d3cee38e05348a76de22cff56d86d651b59a614224888de957d6",
+      "size": 634720
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/d64165c660ac9910-libtirtc_runtime_audio.a",
+      "sha256": "d64165c660ac9910e127d99e4bbb3c3c4cd77e0932086538650c4f366efec469",
+      "size": 268600
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/dcd9f9793b28d7f5-libtirtc_runtime_transport.a",
+      "sha256": "dcd9f9793b28d7f54883d2813601d5883e341e17bcb19486012d2e93be77af2f",
+      "size": 230536
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/e1e240514fc8c7b3-tirtc_media_exports_macos.txt",
+      "sha256": "e1e240514fc8c7b3554f071abd8dc2f3f162ed5e2ea31cb2b4e6316a62fb37b1",
+      "size": 6903
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/ea69a7159c740042-libtirtc_third_tencent_xlog_boost.a",
+      "sha256": "ea69a7159c740042cb9433fe129341fbee79d3c3577386c6c93d636e1d53ad02",
+      "size": 158704
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/inputs/files/ff17dddb1d7826c6-libtirtc_runtime_media_contract.a",
+      "sha256": "ff17dddb1d7826c682db8930a6dc422dfa2624b0d0e67f47758b506cb3642e8a",
+      "size": 28624
+    },
+    {
+      "path": "relink/ios-arm64-simulator/libtirtc_media.a/recipe.json",
+      "sha256": "837b6e64b052b859333452de94318c0c0f23fbaff81d0f0a6508aa8673474318",
+      "size": 9073
+    },
+    {
+      "path": "relink/relink.py",
+      "sha256": "e23f1c81839611cef6b5807ed744fea583ef7e4dcdc0d95de1c7b93bc9a253d3",
+      "size": 2545
+    },
+    {
+      "path": "source/ffmpeg-source.tar.gz",
+      "sha256": "9006e67d9fb80ab3ee7c2c4e3122b7c9f3df21a6592ed969edc1a91fa4bfd08d",
+      "size": 11325401
+    },
+    {
+      "path": "source/rebuild_ffmpeg.py",
+      "sha256": "e8fb130622bd768ff7e9cc18ea696fc74bad6d47fb7a19eddd3592a995695ce7",
+      "size": 3537
+    }
+  ],
+  "kind": "tirtc-ffmpeg-compliance-bundle",
+  "metadata_sha256": "207d9bd53baf9b6eaa43832af1cbe18ed53404b705f032f76fd612041fb5e15b",
+  "platform": "ios-arm64-simulator",
+  "relink_outputs": [
+    {
+      "baseline_sha256": "aa2be3c8e5dd70634aa967020c3e1ec250daf8916463098293f89ea9b22ea596",
+      "input_count": 23,
+      "output_name": "libtirtc_media.a",
+      "recipe": "relink/ios-arm64-simulator/libtirtc_media.a/recipe.json",
+      "recipe_sha256": "837b6e64b052b859333452de94318c0c0f23fbaff81d0f0a6508aa8673474318"
+    }
+  ],
+  "schema_version": 2,
+  "source_archive": {
+    "path": "source/ffmpeg-source.tar.gz",
+    "sha256": "9006e67d9fb80ab3ee7c2c4e3122b7c9f3df21a6592ed969edc1a91fa4bfd08d"
+  }
+}

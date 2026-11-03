@@ -1,0 +1,158 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+buildscript {
+    ext.kotlin_version = "2.2.20"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.11.1")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+def defaultTiRtcAndroidVersion = "2.6.2"
+def packagedTiRtcAndroidMaven = project.file("maven")
+
+def resolveTiRtcAndroidLocalMaven = {
+    def localMaven = providers.gradleProperty("TIRTC_FLUTTER_ANDROID_LOCAL_MAVEN").orNull
+    if (localMaven == null || localMaven.trim().isEmpty()) {
+        localMaven = System.getenv("TIRTC_FLUTTER_ANDROID_LOCAL_MAVEN")
+    }
+    if (localMaven == null || localMaven.trim().isEmpty()) {
+        def localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.isFile()) {
+            def localProperties = new Properties()
+            localPropertiesFile.withInputStream { stream ->
+                localProperties.load(stream)
+            }
+            localMaven = localProperties.getProperty("tirtc.flutter.android.localMaven")
+        }
+    }
+    if (localMaven == null || localMaven.trim().isEmpty()) {
+        if (!packagedTiRtcAndroidMaven.isDirectory()) {
+            throw new GradleException("TiRTC Flutter package is missing android/maven")
+        }
+        return packagedTiRtcAndroidMaven.absolutePath
+    }
+    return localMaven.trim()
+}
+
+def readPropertyFromFile = { File propertiesFile, String key ->
+    if (!propertiesFile.isFile()) {
+        return null
+    }
+    def properties = new Properties()
+    propertiesFile.withInputStream { stream ->
+        properties.load(stream)
+    }
+    def value = properties.getProperty(key)
+    return value == null || value.trim().isEmpty() ? null : value.trim()
+}
+
+def resolveTiRtcAndroidVersion = {
+    def version = providers.gradleProperty("TIRTC_ANDROID_VERSION").orNull
+    if (version == null || version.trim().isEmpty()) {
+        version = System.getenv("TIRTC_ANDROID_VERSION")
+    }
+    if (version == null || version.trim().isEmpty()) {
+        version = readPropertyFromFile(rootProject.file("local.properties"), "tirtc.android.version")
+    }
+    if (version == null || version.trim().isEmpty()) {
+        version = readPropertyFromFile(project.file("../../../android/gradle.properties"), "TIRTC_ANDROID_VERSION")
+    }
+    if (version == null || version.trim().isEmpty()) {
+        version = defaultTiRtcAndroidVersion
+    }
+    return version.trim()
+}
+
+def tirtcAndroidVersion = resolveTiRtcAndroidVersion()
+def tirtcAndroidLocalMaven = resolveTiRtcAndroidLocalMaven()
+def packagedNativeManifest = project.file("../native-manifest.json")
+def expectedPackagedAarSha256 = null
+def sha256File = { File file ->
+    def digest = MessageDigest.getInstance("SHA-256")
+    file.withInputStream { stream ->
+        byte[] buffer = new byte[1024 * 1024]
+        for (int count = stream.read(buffer); count != -1; count = stream.read(buffer)) {
+            digest.update(buffer, 0, count)
+        }
+    }
+    return digest.digest().encodeHex().toString()
+}
+
+if (packagedTiRtcAndroidMaven.isDirectory()) {
+    if (!packagedNativeManifest.isFile()) {
+        throw new GradleException("TiRTC Flutter package is missing native-manifest.json")
+    }
+    def nativeModel = new JsonSlurper().parse(packagedNativeManifest)
+    def expectedPath = "android/maven/com/tange/ai/tirtc/${tirtcAndroidVersion}/tirtc-${tirtcAndroidVersion}.aar"
+    def record = nativeModel.files?.find { it.path == expectedPath && it.type == "file" }
+    if (nativeModel.version != tirtcAndroidVersion || record?.sha256 == null) {
+        throw new GradleException("TiRTC Flutter package native manifest does not bind ${expectedPath}")
+    }
+    expectedPackagedAarSha256 = record.sha256
+    def packagedAar = new File(packagedTiRtcAndroidMaven,
+        "com/tange/ai/tirtc/${tirtcAndroidVersion}/tirtc-${tirtcAndroidVersion}.aar")
+    if (!packagedAar.isFile() || sha256File(packagedAar) != expectedPackagedAarSha256) {
+        throw new GradleException("Packaged TiRTC Android AAR SHA-256 differs from native-manifest.json")
+    }
+}
+
+rootProject.allprojects { targetProject ->
+    repositories {
+        def packagedRepository = maven {
+            name = "TiRtcFlutterPackage"
+            url = uri(tirtcAndroidLocalMaven)
+        }
+        exclusiveContent {
+            forRepositories(packagedRepository)
+            filter { includeGroup("com.tange.ai") }
+        }
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+rootProject.allprojects {
+    configurations.configureEach { configuration ->
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == "com.tange.ai" && details.requested.name == "tirtc" &&
+                    details.requested.version != tirtcAndroidVersion) {
+                throw new GradleException("Conflicting TiRTC Android version ${details.requested.version}; package requires ${tirtcAndroidVersion}")
+            }
+        }
+    }
+}
+
+android {
+    namespace = "com.tange.ai.flutter.tirtc"
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk = 21
+    }
+}
+
+
+dependencies {
+    implementation("com.tange.ai:tirtc:${tirtcAndroidVersion}") {
+        version { strictly(tirtcAndroidVersion) }
+    }
+}
