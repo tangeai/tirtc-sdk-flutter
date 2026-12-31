@@ -1,0 +1,12 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "tirtc_flutter",
+  "version": "0.2.0",
+  "description": "TiRTC Flutter plugin host for OHOS",
+  "main": "Index.ets",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:.build/native/flutter-ohos/flutter.har",
+    "tirtc": "file:tirtc.har"
+  }
+}

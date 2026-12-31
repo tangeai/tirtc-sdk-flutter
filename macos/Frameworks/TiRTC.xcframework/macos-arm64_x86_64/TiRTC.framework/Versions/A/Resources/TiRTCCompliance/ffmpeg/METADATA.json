@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "name": "ffmpeg",
+  "version": "8.0.git",
+  "kind": "source",
+  "upstream": {
+    "url": "https://git.ffmpeg.org/ffmpeg.git",
+    "revision": "711b1a52bd0b631f7ca999419110242c8361f38d"
+  },
+  "source": {
+    "root": "src",
+    "tree_sha256": "183051736b683c15ac9e34ae1f4e164530a4778fa91c5e1aa6ef3a9beda3c8ae"
+  },
+  "licenses": [
+    {
+      "spdx": "LGPL-2.1-or-later",
+      "path": "LICENSES/COPYING.LGPLv2.1",
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    },
+    {
+      "spdx": "LicenseRef-FFmpeg-License-Notice",
+      "path": "LICENSES/LICENSE.md",
+      "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+    }
+  ],
+  "local_changes": [
+    "The official revision is retained as the offline build closure for libavformat, libavcodec, libavutil, libswresample and libswscale; programs, documentation bodies, reference media, disabled library trees and unrelated test sources are excluded.",
+    "The optional GPL-only libavcodec x86 files, unused GPL-only helpers (libavutil/macos_kperf.{c,h}, compat/solaris/make_sunver.pl), and the disabled x264, x265, OpenH264 and OpenCORE codec wrapper sources are excluded from the retained closure.",
+    "Backported official upstream FFmpeg LGPL-2.1-or-later license header corrections with zero code changes: 2f2d6f21eb194ff127344c3b0d038f5069182cfa (backported to release/9.1 as f808c539ae0d367d5f5a484d06741108ae4ab51f) for libavutil/aarch64/crc.S, and 6fa44faf5d61db3d4bedbf951adcd70cb7f5d0a4 for libavcodec/aarch64/ac3dsp_init_aarch64.c and libavcodec/aarch64/ac3dsp_neon.S.",
+    "The outer CMake owner drives the retained sources as static PIC libraries with the checked FFmpegProfile.cmake allowlist; no patch is applied during the build."
+  ]
+}

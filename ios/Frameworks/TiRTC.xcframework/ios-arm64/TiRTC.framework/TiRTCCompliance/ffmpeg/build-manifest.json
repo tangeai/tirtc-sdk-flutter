@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "path": "lib/libavcodec.a",
+      "sha256": "36d649cfe2e0c3b26d6a742c9b67c8daebeb5ca1b656243636d18c3fa509548f"
+    },
+    {
+      "path": "lib/libavformat.a",
+      "sha256": "f12d5359f5b84477ad98c3718507244ba04d9bbe0d16417a21e15191a8cddb54"
+    },
+    {
+      "path": "lib/libavutil.a",
+      "sha256": "4b30bb46611c0e6acf5244d8d7764d390219a9c086d8964b7b80b9ad360a47dd"
+    },
+    {
+      "path": "lib/libswresample.a",
+      "sha256": "6634de9118fb7c728c6579a451310b29b01fe37ca70b7f9f956894f8a1a9626e"
+    },
+    {
+      "path": "lib/libswscale.a",
+      "sha256": "c9a83f0053415e59658f9e3d23d3b10a62fd1c2817e1802783e5e5746af75906"
+    }
+  ],
+  "capabilities": {
+    "bitstream_filters": [
+      "aac_adtstoasc",
+      "vp9_superframe"
+    ],
+    "decoders": [
+      "aac",
+      "amrnb",
+      "h264",
+      "hevc",
+      "mjpeg",
+      "opus"
+    ],
+    "encoders": [
+      "aac",
+      "mjpeg"
+    ],
+    "muxers": [
+      "mov",
+      "mp4"
+    ],
+    "parsers": [
+      "ac3",
+      "h264",
+      "hevc"
+    ],
+    "protocols": [
+      "file"
+    ]
+  },
+  "configuration": "--prefix=/ --disable-autodetect --disable-shared --enable-static --enable-pic --disable-programs --disable-doc --disable-everything --enable-small --enable-avcodec --enable-avutil --enable-swresample --enable-swscale --disable-avdevice --disable-avfilter --enable-avformat --disable-network --disable-protocols --disable-demuxers --disable-muxers --disable-filters --disable-bsfs --disable-indevs --disable-outdevs --disable-hwaccels --disable-bzlib --disable-iconv --disable-lzma --disable-sdl2 --disable-xlib --disable-zlib --disable-appkit --disable-audiotoolbox --disable-avfoundation --disable-coreimage --disable-metal --disable-securetransport --disable-videotoolbox --disable-vulkan --disable-debug --enable-muxer=mp4 --enable-protocol=file --enable-decoder=h264 --enable-decoder=hevc --enable-decoder=mjpeg --enable-decoder=aac --enable-decoder=amrnb --enable-decoder=opus --enable-encoder=mjpeg --enable-encoder=aac --enable-parser=h264 --enable-parser=hevc --enable-cross-compile --arch=arm64 --target-os=darwin --pkg-config=/usr/bin/false --cc=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang --cxx=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ --ar=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar --ranlib=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib --strip=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip --nm=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm --extra-cflags='-O3 -DNDEBUG -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk -miphoneos-version-min=13.0 -Os' --extra-ldflags='-fPIC -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk -miphoneos-version-min=13.0' --sysroot=/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk",
+  "fingerprint": "786fb6e780ac6c35ac9f7465952270f4307ed7743d1e7aef71f76616645ac5ac",
+  "libraries": [
+    "avformat",
+    "avcodec",
+    "swresample",
+    "swscale",
+    "avutil"
+  ],
+  "license": "LGPL version 2.1 or later",
+  "name": "ffmpeg",
+  "native_runtime_probe": "not-runnable-cross-build",
+  "platform": "ios-arm64",
+  "profile_sha256": "bf5a4308b0e8fd168a760da022e949bda0c3654fe03c2efcdf864fb5347b4108",
+  "schema_version": 2,
+  "source_tree_sha256": "183051736b683c15ac9e34ae1f4e164530a4778fa91c5e1aa6ef3a9beda3c8ae",
+  "toolchain": {
+    "ar": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar",
+    "build_type": "Release",
+    "c_flags": "-O3 -DNDEBUG -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk -miphoneos-version-min=13.0",
+    "cc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "cmake_generator": "Ninja",
+    "cmake_version": "3.31.6",
+    "compiler_id": "AppleClang",
+    "compiler_target": "",
+    "compiler_version": "15.0.0.15000309",
+    "cxx": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+    "cxx_flags": "-O3 -DNDEBUG -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk -miphoneos-version-min=13.0",
+    "deployment_target": "13.0",
+    "ld_flags": "-fPIC -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk -miphoneos-version-min=13.0",
+    "make": "/usr/bin/make",
+    "nm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm",
+    "ranlib": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib",
+    "sdk_sysroot": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.5.sdk",
+    "strip": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip",
+    "toolchain_file": "",
+    "toolchain_file_sha256": ""
+  },
+  "upstream": {
+    "revision": "711b1a52bd0b631f7ca999419110242c8361f38d",
+    "url": "https://git.ffmpeg.org/ffmpeg.git"
+  }
+}

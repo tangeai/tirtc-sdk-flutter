@@ -1,0 +1,1 @@
+enum TiRtcOutputBufferStrategy { automatic, noBuffer }
